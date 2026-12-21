@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kado Spesial 🎁</title>
+<style>
+/* ============================================================
+   RESET & DASAR
+   ============================================================ */
+*, *::after, *::before { padding: 0; margin: 0; box-sizing: border-box; }
+:root { --dark-color: #000; }
+
+html, body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--dark-color);
+}
+
+/* ============================================================
+   HALAMAN 0: INTRO — KADO EMOJI BERGERAK
+   ============================================================ */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 150px;
+  cursor: pointer;
+  transition: opacity 1.1s ease;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  padding: 24px;
+}
+#intro.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-title {
+  font-size: 18x;
+  font-weight: 100;
+  letter-spacing: 1px;
+  color: #ffd9fa;
+  text-align: center;
+  position: relative;
+  top: 1%;
+  
+}
+
+.intro-gift {
+  font-size: clamp(5.5rem, 22vw, 8rem);
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  filter:
+    drop-shadow(0 0 19px rgba(196, 113, 237, 0.85))
+    drop-shadow(0 0 200px rgba(150, 70, 220, 0.55));
+  animation: giftFloat 2.6s ease-in-out infinite;
+  transition: filter 0.25s ease;
+}
+.intro-gift:hover,
+.intro-gift:active {
+  animation: giftBeat 0.6s ease-in-out;
+  filter:
+    drop-shadow(0 0 28px rgba(210, 140, 255, 1))
+    drop-shadow(0 0 60px rgba(160, 90, 240, 0.8));
+}
+@keyframes giftFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+  50%      { transform: translateY(-14px) rotate(4deg) scale(1.06); }
+}
+@keyframes giftBeat {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25%      { transform: scale(1.18) rotate(-6deg); }
+  45%      { transform: scale(0.96) rotate(4deg); }
+  65%      { transform: scale(1.1) rotate(-3deg); }
+  85%      { transform: scale(1); }
+}
+
+.intro-tap {
+  font-size: 0.82rem;
+  letter-spacing: 3.6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #e8c8ff;
+  animation: tapPulse 2.2s ease-in-out infinite;
+  pointer-events: none;
+  margin-top: 4px;
+}
+@keyframes tapPulse {
+  0%, 100% { opacity: 0.4; transform: translateY(0); }
+  50%      { opacity: 1; transform: translateY(-2px); }
+}
+
+/* ============================================================
+   LANGIT MALAM: BULAN & BINTANG
+   ============================================================ */
+.sky-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.moon {
+  position: absolute;
+  top: 8vh;
+  right: 14vw;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  box-shadow: inset -22px -8px 0 0 #fff5d6;
+  filter: drop-shadow(0 0 18px rgba(255, 240, 190, 0.65))
+          drop-shadow(0 0 45px rgba(167, 255, 238, 0.35));
+  transform: rotate(-20deg);
+  animation: moonFloat 6s ease-in-out infinite;
+}
+@keyframes moonFloat {
+  0%, 100% { transform: rotate(-20deg) translateY(0); }
+  50%      { transform: rotate(-20deg) translateY(-6px); }
+}
+
+.twinkle {
+  position: absolute;
+  background: #d9fffa;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #6bf0ff, 0 0 16px rgba(167, 255, 238, 0.6);
+  animation: starTwinkle 3s ease-in-out infinite;
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50%      { opacity: 1; transform: scale(1.3); }
+}
+
+.firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffe066;
+  box-shadow: 0 0 12px #ffe066, 0 0 24px rgba(255, 200, 60, 0.6);
+  animation: fireflyFloat 7s ease-in-out infinite;
+}
+@keyframes fireflyFloat {
+  0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.3; }
+  25%      { transform: translate(14px, -22px) scale(1.2); opacity: 1; }
+  50%      { transform: translate(-10px, -40px) scale(0.9); opacity: 0.6; }
+  75%      { transform: translate(8px, -18px) scale(1.1); opacity: 0.9; }
+}
+
+/* ============================================================
+   TULISAN "KLIK DI MANA SAJA"
+   ============================================================ */
+.click-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 11vh;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 120;
+  color: rgba(220, 255, 250, 0.65);
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  text-transform: lowercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+  text-shadow: 0 0 14px rgba(107, 240, 255, 0.45);
+}
+.click-hint.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  animation: hintBreathe 2.8s ease-in-out infinite;
+}
+@keyframes hintBreathe {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.95; }
+}
+.click-hint.hide {
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* ============================================================
+   LEDAKAN BUNGA RAKSASA
+   ============================================================ */
+#bloomBurst {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  display: none;
+  overflow: hidden;
+}
+#bloomBurst.active { display: block; }
+
+.bloom-flash {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,220,240,0.95) 0%, rgba(255,150,190,0.5) 40%, transparent 70%);
+  transform: translate(-50%, -50%) scale(0);
+  animation: flashExpand 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes flashExpand {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  60%  { opacity: 0.75; }
+  100% { transform: translate(-50%, -50%) scale(70); opacity: 0; }
+}
+
+.bloom-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 200, 220, 0.85);
+  box-shadow: 0 0 30px rgba(255, 150, 190, 0.85), inset 0 0 20px rgba(255, 200, 220, 0.5);
+  transform: translate(-50%, -50%) scale(0);
+  animation: ringExpand 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.bloom-ring:nth-child(2) { animation-delay: 0.2s; border-color: rgba(255, 180, 210, 0.8); }
+.bloom-ring:nth-child(3) { animation-delay: 0.4s; border-color: rgba(200, 140, 240, 0.7); }
+@keyframes ringExpand {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(18); opacity: 0; }
+}
+
+.big-flower {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 44vmin; height: 44vmin;
+  transform: translate(-50%, -50%) scale(0);
+  animation: flowerMega 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  filter: drop-shadow(0 0 36px rgba(255, 150, 190, 0.85))
+          drop-shadow(0 0 70px rgba(200, 140, 240, 0.5));
+  will-change: transform, opacity;
+}
+@keyframes flowerMega {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  20%  { transform: translate(-50%, -50%) scale(0.85); opacity: 1; }
+  55%  { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+  80%  { transform: translate(-50%, -50%) scale(1.18); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1.55); opacity: 0; }
+}
+
+.big-flower svg {
+  width: 100%; height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.big-flower .bf-petal {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: scale(0) rotate(var(--r, 0deg));
+  animation: petalBloom 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  will-change: transform;
+}
+.big-flower .bf-petal:nth-child(1) { animation-delay: 0.00s; --r: 0deg; }
+.big-flower .bf-petal:nth-child(2) { animation-delay: 0.07s; --r: 45deg; }
+.big-flower .bf-petal:nth-child(3) { animation-delay: 0.14s; --r: 90deg; }
+.big-flower .bf-petal:nth-child(4) { animation-delay: 0.21s; --r: 135deg; }
+.big-flower .bf-petal:nth-child(5) { animation-delay: 0.28s; --r: 180deg; }
+.big-flower .bf-petal:nth-child(6) { animation-delay: 0.35s; --r: 225deg; }
+.big-flower .bf-petal:nth-child(7) { animation-delay: 0.42s; --r: 270deg; }
+.big-flower .bf-petal:nth-child(8) { animation-delay: 0.49s; --r: 315deg; }
+@keyframes petalBloom {
+  to { transform: scale(1) rotate(var(--r, 0deg)); }
+}
+
+.spark-petal {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 16px; height: 20px;
+  background: radial-gradient(circle at 30% 30%, #ffd0e0, #ff6b9d 80%);
+  border-radius: 50% 0 50% 50% / 60% 60% 40% 40%;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+  pointer-events: none;
+  box-shadow: 0 0 6px rgba(255,150,190,0.6);
+}
+
+.spark-dot {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px #ffcec4, 0 0 20px #ff6b9d;
+  will-change: transform, opacity;
+}
+
+/* ============================================================
+   BUNGA ASLI
+   ============================================================ */
+body.garden {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.night {
+  position: fixed;
+  left: 50%; top: 0;
+  transform: translateX(-50%);
+  width: 100%; height: 100%;
+  filter: blur(0.1vmin);
+  background-image: radial-gradient(ellipse at top, transparent 0%, var(--dark-color)),
+    radial-gradient(ellipse at bottom, var(--dark-color), rgba(145, 233, 255, 0.2)),
+    repeating-linear-gradient(220deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px, transparent 19px, transparent 22px),
+    repeating-linear-gradient(189deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px, transparent 19px, transparent 22px),
+    repeating-linear-gradient(148deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px, transparent 19px, transparent 22px),
+    linear-gradient(90deg, rgb(0,255,250), rgb(240,240,240));
+  transition: opacity 1s ease, background 1.2s ease;
+}
+
+body.ucapan .night {
+  background-image: radial-gradient(ellipse at top, transparent 0%, var(--dark-color)),
+    radial-gradient(ellipse at bottom, var(--dark-color), rgba(145, 233, 255, 0.15)),
+    repeating-linear-gradient(220deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px, transparent 19px, transparent 22px),
+    repeating-linear-gradient(189deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px, transparent 19px, transparent 22px),
+    repeating-linear-gradient(148deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px, transparent 19px, transparent 22px),
+    linear-gradient(90deg, rgb(0,200,220), rgb(200,200,200));
+  opacity: 1;
+}
+body.video .night {
+  background: radial-gradient(circle at 50% 40%, #0d1b2a 0%, #060b12 70%, #000 100%);
+  opacity: 1;
+}
+
+.flowers {
+  position: relative;
+  transform: scale(0.9);
+  transition: opacity 1s ease;
+}
+
+.flower {
+  position: absolute;
+  bottom: 10vmin;
+  transform-origin: bottom center;
+  z-index: 10;
+  --fl-speed: 0.8s;
+}
+.flower--1 { animation: moving-flower-1 4s linear infinite; }
+.flower--1 .flower__line { height: 70vmin; animation-delay: 0.3s; }
+.flower--1 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 1.6s backwards; }
+.flower--1 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 1.4s backwards; }
+.flower--1 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 1.2s backwards; }
+.flower--1 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1s backwards; }
+.flower--1 .flower__line__leaf--5 { animation: blooming-leaf-right var(--fl-speed) 1.8s backwards; }
+.flower--1 .flower__line__leaf--6 { animation: blooming-leaf-left var(--fl-speed) 2s backwards; }
+
+.flower--2 {
+  left: 50%; transform: rotate(20deg);
+  animation: moving-flower-2 4s linear infinite;
+}
+.flower--2 .flower__line { height: 60vmin; animation-delay: 0.6s; }
+.flower--2 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 1.9s backwards; }
+.flower--2 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 1.7s backwards; }
+.flower--2 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 1.5s backwards; }
+.flower--2 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.3s backwards; }
+
+.flower--3 {
+  left: 50%; transform: rotate(-15deg);
+  animation: moving-flower-3 4s linear infinite;
+}
+.flower--3 .flower__line { animation-delay: 0.9s; }
+.flower--3 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 2.5s backwards; }
+.flower--3 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 2.3s backwards; }
+.flower--3 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 2.1s backwards; }
+.flower--3 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.9s backwards; }
+
+.flower__leafs { position: relative; animation: blooming-flower 2s backwards; }
+.flower__leafs--1 { animation-delay: 1.1s; }
+.flower__leafs--2 { animation-delay: 1.4s; }
+.flower__leafs--3 { animation-delay: 1.7s; }
+.flower__leafs::after {
+  content: "";
+  position: absolute; left: 0; top: 0;
+  transform: translate(-50%, -100%);
+  width: 8vmin; height: 8vmin;
+  background-color: #6bf0ff;
+  filter: blur(10vmin);
+}
+
+.flower__leaf {
+  position: absolute; bottom: 0; left: 50%;
+  width: 8vmin; height: 11vmin;
+  border-radius: 51% 49% 47% 53% / 44% 45% 55% 69%;
+  background-color: #a7ffee;
+  background-image: linear-gradient(to top, #54b8aa, #a7ffee);
+  transform-origin: bottom center;
+  opacity: 0.9;
+  box-shadow: inset 0 0 2vmin rgba(255,255,255,0.5);
+}
+.flower__leaf--1 { transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg); }
+.flower__leaf--2 { transform: translate(-50%, -4%) rotateX(40deg); }
+.flower__leaf--3 { transform: translate(-90%, 0%) rotateY(45deg) rotateX(50deg); }
+.flower__leaf--4 {
+  width: 8vmin; height: 8vmin;
+  transform-origin: bottom left;
+  border-radius: 4vmin 10vmin 4vmin 4vmin;
+  transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
+  background-image: linear-gradient(to top, #39c6d6, #a7ffee);
+  z-index: 1; opacity: 0.8;
+}
+
+.flower__white-circle {
+  position: absolute; left: -3.5vmin; top: -3vmin;
+  width: 9vmin; height: 4vmin;
+  border-radius: 50%; background-color: #fff;
+}
+.flower__white-circle::after {
+  content: "";
+  position: absolute; left: 50%; top: 45%;
+  transform: translate(-50%, -50%);
+  width: 60%; height: 60%;
+  border-radius: inherit;
+  background-image:
+    repeating-linear-gradient(135deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(67.5deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(112.5deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(22.5deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(157.5deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+    linear-gradient(90deg, rgb(255,235,18), rgb(255,206,0));
+}
+
+.flower__line {
+  height: 55vmin; width: 1.5vmin;
+  background-image:
+    linear-gradient(to left, rgb(0,0,0,0.2), transparent, rgba(255,255,255,0.2)),
+    linear-gradient(to top, transparent 10%, #14757a, #39c6d6);
+  box-shadow: inset 0 0 2px rgba(0,0,0,0.5);
+  animation: grow-flower-tree 4s backwards;
+}
+.flower__line__leaf {
+  --w: 7vmin; --h: calc(var(--w) + 2vmin);
+  position: absolute; top: 20%; left: 90%;
+  width: var(--w); height: var(--h);
+  border-top-right-radius: var(--h);
+  border-bottom-left-radius: var(--h);
+  background-image: linear-gradient(to top, rgba(20,117,122,0.4), #39c6d6);
+}
+.flower__line__leaf--1 { transform: rotate(70deg) rotateY(30deg); }
+.flower__line__leaf--2 { top: 45%; transform: rotate(70deg) rotateY(30deg); }
+.flower__line__leaf--3,
+.flower__line__leaf--4,
+.flower__line__leaf--6 {
+  border-top-right-radius: 0; border-bottom-left-radius: 0;
+  border-top-left-radius: var(--h); border-bottom-right-radius: var(--h);
+  left: -460%; top: 12%;
+  transform: rotate(-70deg) rotateY(30deg);
+}
+.flower__line__leaf--4 { top: 40%; }
+.flower__line__leaf--5 { top: 0; transform-origin: left; transform: rotate(70deg) rotateY(30deg) scale(0.6); }
+.flower__line__leaf--6 { top: -2%; left: -450%; transform-origin: right; transform: rotate(-70deg) rotateY(30deg) scale(0.6); }
+
+.flower__light {
+  position: absolute; bottom: 0vmin;
+  width: 1vmin; height: 1vmin;
+  background-color: rgb(255,251,0);
+  border-radius: 50%;
+  filter: blur(0.2vmin);
+  animation: light-ans 4s linear infinite backwards;
+}
+.flower__light:nth-child(odd) { background-color: #23f0ff; }
+.flower__light--1 { left: -2vmin; animation-delay: 1s; }
+.flower__light--2 { left: 3vmin; animation-delay: 0.5s; }
+.flower__light--3 { left: -6vmin; animation-delay: 0.3s; }
+.flower__light--4 { left: 6vmin; animation-delay: 0.9s; }
+.flower__light--5 { left: -1vmin; animation-delay: 1.5s; }
+.flower__light--6 { left: -4vmin; animation-delay: 3s; }
+.flower__light--7 { left: 3vmin; animation-delay: 2s; }
+.flower__light--8 { left: -6vmin; animation-delay: 3.5s; }
+
+.flower__grass {
+  --c: #159faa; --line-w: 1.5vmin;
+  position: absolute; bottom: 12vmin; left: -7vmin;
+  display: flex; flex-direction: column; align-items: flex-end;
+  z-index: 20;
+  transform-origin: bottom center;
+  transform: rotate(-48deg) rotateY(40deg);
+}
+.flower__grass--1 { animation: moving-grass 2s linear infinite; }
+.flower__grass--2 {
+  left: 2vmin; bottom: 10vmin;
+  transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  opacity: 0.8; z-index: 0;
+  animation: moving-grass--2 1.5s linear infinite;
+}
+.flower__grass--top {
+  width: 7vmin; height: 10vmin;
+  border-top-right-radius: 100%;
+  border-right: var(--line-w) solid var(--c);
+  transform-origin: bottom center;
+  transform: rotate(-2deg);
+}
+.flower__grass--bottom {
+  margin-top: -2px;
+  width: var(--line-w); height: 25vmin;
+  background-image: linear-gradient(to top, transparent, var(--c));
+}
+.flower__grass__leaf {
+  --size: 10vmin;
+  position: absolute;
+  width: calc(var(--size) * 2.1);
+  height: var(--size);
+  border-top-left-radius: var(--size);
+  border-top-right-radius: var(--size);
+  background-image: linear-gradient(to top, transparent, transparent 30%, var(--c));
+  z-index: 100;
+}
+.flower__grass__leaf--1 { top: -6%; left: 30%; --size: 6vmin; transform: rotate(-20deg); animation: growing-grass-ans--1 2s 2.6s backwards; }
+.flower__grass__leaf--2 { top: -5%; left: -110%; --size: 6vmin; transform: rotate(10deg); animation: growing-grass-ans--2 2s 2.4s linear backwards; }
+.flower__grass__leaf--3 { top: 5%; left: 60%; --size: 8vmin; transform: rotate(-18deg) rotateX(-20deg); animation: growing-grass-ans--3 2s 2.2s linear backwards; }
+.flower__grass__leaf--4 { top: 6%; left: -135%; --size: 8vmin; transform: rotate(2deg); animation: growing-grass-ans--4 2s 2s linear backwards; }
+.flower__grass__leaf--5 { top: 20%; left: 60%; --size: 10vmin; transform: rotate(-24deg) rotateX(-20deg); animation: growing-grass-ans--5 2s 1.8s linear backwards; }
+.flower__grass__leaf--6 { top: 22%; left: -180%; --size: 10vmin; transform: rotate(10deg); animation: growing-grass-ans--6 2s 1.6s linear backwards; }
+.flower__grass__leaf--7 { top: 39%; left: 70%; --size: 10vmin; transform: rotate(-10deg); animation: growing-grass-ans--7 2s 1.4s linear backwards; }
+.flower__grass__leaf--8 { top: 40%; left: -215%; --size: 11vmin; transform: rotate(10deg); animation: growing-grass-ans--8 2s 1.2s linear backwards; }
+.flower__grass__overlay {
+  position: absolute; top: -10%; right: 0%;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  filter: blur(1.5vmin);
+  z-index: 100;
+}
+
+@keyframes growing-grass-ans--1 { 0% { transform-origin: bottom left; transform: rotate(-20deg) scale(0); } }
+@keyframes growing-grass-ans--2 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+@keyframes growing-grass-ans--3 { 0% { transform-origin: bottom left; transform: rotate(-18deg) rotateX(-20deg) scale(0); } }
+@keyframes growing-grass-ans--4 { 0% { transform-origin: bottom right; transform: rotate(2deg) scale(0); } }
+@keyframes growing-grass-ans--5 { 0% { transform-origin: bottom left; transform: rotate(-24deg) rotateX(-20deg) scale(0); } }
+@keyframes growing-grass-ans--6 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+@keyframes growing-grass-ans--7 { 0% { transform-origin: bottom left; transform: rotate(-10deg) scale(0); } }
+@keyframes growing-grass-ans--8 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+
+.flower__g-long {
+  --w: 2vmin; --h: 6vmin; --c: #159faa;
+  position: absolute; bottom: 10vmin; left: -3vmin;
+  transform-origin: bottom center;
+  transform: rotate(-30deg) rotateY(-20deg);
+  display: flex; flex-direction: column; align-items: flex-end;
+  animation: flower-g-long-ans 3s linear infinite;
+}
+@keyframes flower-g-long-ans {
+  0%, 100% { transform: rotate(-30deg) rotateY(-20deg); }
+  50% { transform: rotate(-32deg) rotateY(-20deg); }
+}
+.flower__g-long__top {
+  top: calc(var(--h) * -1);
+  width: calc(var(--w) + 1vmin); height: var(--h);
+  border-top-right-radius: 100%;
+  border-right: 0.7vmin solid var(--c);
+  transform: translate(-0.7vmin, 1vmin);
+}
+.flower__g-long__bottom {
+  width: var(--w); height: 50vmin;
+  transform-origin: bottom center;
+  background-image: linear-gradient(to top, transparent 30%, var(--c));
+  box-shadow: inset 0 0 2px rgba(0,0,0,0.5);
+  clip-path: polygon(35% 0, 65% 1%, 100% 100%, 0% 100%);
+}
+
+.flower__g-right {
+  position: absolute; bottom: 6vmin; left: -2vmin;
+  transform-origin: bottom left; transform: rotate(20deg);
+}
+.flower__g-right .leaf {
+  width: 30vmin; height: 50vmin;
+  border-top-left-radius: 100%;
+  border-left: 2vmin solid #079097;
+  background-image: linear-gradient(to bottom, transparent, var(--dark-color) 60%);
+  -webkit-mask-image: linear-gradient(to top, transparent 30%, #079097 60%);
+}
+.flower__g-right--1 { animation: flower-g-right-ans 2.5s linear infinite; }
+.flower__g-right--2 { left: 5vmin; transform: rotateY(-180deg); animation: flower-g-right-ans--2 3s linear infinite; }
+.flower__g-right--2 .leaf { height: 75vmin; filter: blur(0.3vmin); opacity: 0.8; }
+
+@keyframes flower-g-right-ans {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(24deg) rotateX(-20deg); }
+}
+@keyframes flower-g-right-ans--2 {
+  0%, 100% { transform: rotateY(-180deg) rotate(0deg) rotateX(-20deg); }
+  50% { transform: rotateY(-180deg) rotate(6deg) rotateX(-20deg); }
+}
+
+.flower__g-front {
+  position: absolute; bottom: 6vmin; left: 2.5vmin;
+  z-index: 100; transform-origin: bottom center;
+  transform: rotate(-28deg) rotateY(30deg) scale(1.04);
+  animation: flower__g-front-ans 2s linear infinite;
+}
+@keyframes flower__g-front-ans {
+  0%, 100% { transform: rotate(-28deg) rotateY(30deg) scale(1.04); }
+  50% { transform: rotate(-35deg) rotateY(40deg) scale(1.04); }
+}
+.flower__g-front__line {
+  width: 0.3vmin; height: 20vmin;
+  background-image: linear-gradient(to top, transparent, #079097, transparent 100%);
+  position: relative;
+}
+.flower__g-front__leaf-wrapper {
+  position: absolute; top: 0; left: 0;
+  transform-origin: bottom left; transform: rotate(10deg);
+}
+.flower__g-front__leaf-wrapper:nth-child(even) {
+  left: 0vmin; transform: rotateY(-180deg) rotate(5deg);
+  animation: flower__g-front__leaf-left-ans 1s ease-in backwards;
+}
+.flower__g-front__leaf-wrapper:nth-child(odd) {
+  animation: flower__g-front__leaf-ans 1s ease-in backwards;
+}
+.flower__g-front__leaf-wrapper--1 { top: -8vmin; transform: scale(0.7); animation: flower__g-front__leaf-ans 1s 5.5s ease-in backwards !important; }
+.flower__g-front__leaf-wrapper--2 { top: -8vmin; transform: rotateY(-180deg) scale(0.7) !important; animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important; }
+.flower__g-front__leaf-wrapper--3 { top: -3vmin; animation: flower__g-front__leaf-ans 1s 4.6s ease-in backwards; }
+.flower__g-front__leaf-wrapper--4 { top: -3vmin; transform: rotateY(-180deg) scale(0.9) !important; animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important; }
+.flower__g-front__leaf-wrapper--5, .flower__g-front__leaf-wrapper--6 { top: 2vmin; }
+.flower__g-front__leaf-wrapper--7, .flower__g-front__leaf-wrapper--8 { top: 6.5vmin; }
+.flower__g-front__leaf-wrapper--2 { animation-delay: 5.2s !important; }
+.flower__g-front__leaf-wrapper--3 { animation-delay: 4.9s !important; }
+.flower__g-front__leaf-wrapper--5 { animation-delay: 4.3s !important; }
+.flower__g-front__leaf-wrapper--6 { animation-delay: 4.1s !important; }
+.flower__g-front__leaf-wrapper--7 { animation-delay: 3.8s !important; }
+.flower__g-front__leaf-wrapper--8 { animation-delay: 3.5s !important; }
+
+@keyframes flower__g-front__leaf-ans { 0% { transform: rotate(10deg) scale(0); } }
+@keyframes flower__g-front__leaf-left-ans { 0% { transform: rotateY(-180deg) rotate(5deg) scale(0); } }
+@keyframes flower__g-front__leaf-left-ans-2 { 0% { transform: rotateY(-180deg) scale(0); } }
+
+.flower__g-front__leaf {
+  width: 10vmin; height: 10vmin;
+  border-radius: 100% 0% 0% 100% / 100% 100% 0% 0%;
+  box-shadow: inset 0 2px 1vmin hsla(184,97%,58%,0.2);
+  background-image:
+    linear-gradient(to bottom left, transparent, var(--dark-color)),
+    linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent);
+  mask-image: linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent);
+}
+
+.flower__g-fr {
+  position: absolute; bottom: -4vmin; left: 1vmin;
+  transform-origin: bottom left; z-index: 10;
+  animation: flower__g-fr-ans 2s linear infinite;
+}
+@keyframes flower__g-fr-ans {
+  0%, 100% { transform: rotate(2deg); }
+  50% { transform: rotate(4deg); }
+}
+.flower__g-fr .leaf {
+  width: 30vmin; height: 50vmin;
+  border-top-left-radius: 100%;
+  border-left: 2vmin solid #079097;
+  -webkit-mask-image: linear-gradient(to top, transparent 25%, #079097 50%);
+  position: relative; z-index: 1;
+}
+.flower__g-fr__leaf {
+  position: absolute; top: 0; left: 0;
+  width: 10vmin; height: 10vmin;
+  border-radius: 100% 0% 0% 100% / 100% 100% 0% 0%;
+  box-shadow: inset 0 2px 1vmin hsla(184,97%,58%,0.2);
+  background-image:
+    linear-gradient(to bottom left, transparent, var(--dark-color) 98%),
+    linear-gradient(to bottom right, #23f0ff 45%, transparent 50%, transparent);
+  -webkit-mask-image: linear-gradient(135deg, #159faa 40%, transparent 50%, transparent);
+}
+.flower__g-fr__leaf--1 { left: 20vmin; transform: rotate(45deg); animation: flower__g-fr-leaft-ans-1 0.5s 5.2s linear backwards; }
+.flower__g-fr__leaf--2 { left: 12vmin; top: -7vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 5s linear backwards; }
+.flower__g-fr__leaf--3 { left: 15vmin; top: 6vmin; transform: rotate(55deg); animation: flower__g-fr-leaft-ans-5 0.5s 4.8s linear backwards; }
+.flower__g-fr__leaf--4 { left: 6vmin; top: -2vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 4.6s linear backwards; }
+.flower__g-fr__leaf--5 { left: 10vmin; top: 14vmin; transform: rotate(55deg); animation: flower__g-fr-leaft-ans-5 0.5s 4.4s linear backwards; }
+.flower__g-fr__leaf--6 { left: 0vmin; top: 6vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 4.2s linear backwards; }
+.flower__g-fr__leaf--7 { left: 5vmin; top: 22vmin; transform: rotate(45deg); animation: flower__g-fr-leaft-ans-7 0.5s 4s linear backwards; }
+.flower__g-fr__leaf--8 { left: -4vmin; top: 15vmin; transform: rotate(15deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-8 0.5s 3.8s linear backwards; }
+
+@keyframes flower__g-fr-leaft-ans-1 { 0% { transform-origin: left; transform: rotate(45deg) scale(0); } }
+@keyframes flower__g-fr-leaft-ans-5 { 0% { transform-origin: left; transform: rotate(55deg) scale(0); } }
+@keyframes flower__g-fr-leaft-ans-6 { 0% { transform-origin: right; transform: rotate(25deg) rotateY(-180deg) scale(0); } }
+@keyframes flower__g-fr-leaft-ans-7 { 0% { transform-origin: left; transform: rotate(45deg) scale(0); } }
+@keyframes flower__g-fr-leaft-ans-8 { 0% { transform-origin: right; transform: rotate(15deg) rotateY(-180deg) scale(0); } }
+
+.long-g {
+  position: absolute; bottom: 25vmin; left: -42vmin;
+  transform-origin: bottom left;
+}
+.long-g--1 { bottom: 0vmin; transform: scale(0.8) rotate(-5deg); }
+.long-g--1 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; }
+.long-g--1 .leaf--1 { --w: 5vmin; --h: 60vmin; left: -2vmin; transform: rotate(3deg) rotateY(-180deg); }
+.long-g--2, .long-g--3 { bottom: -3vmin; left: -35vmin; transform-origin: center; transform: scale(0.6) rotateX(60deg); }
+.long-g--2 .leaf, .long-g--3 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 50%, #079097 80%) !important; }
+.long-g--2 .leaf--1, .long-g--3 .leaf--1 { left: -1vmin; transform: rotateY(-180deg); }
+.long-g--3 { left: -17vmin; bottom: 0vmin; }
+.long-g--3 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; }
+.long-g--4 { left: 25vmin; bottom: -3vmin; transform-origin: center; transform: scale(0.6) rotateX(60deg); }
+.long-g--4 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 50%, #079097 80%) !important; }
+.long-g--5 { left: 42vmin; bottom: 0vmin; transform: scale(0.8) rotate(2deg); }
+.long-g--6 { left: 0vmin; bottom: -20vmin; z-index: 100; filter: blur(0.3vmin); transform: scale(0.8) rotate(2deg); }
+.long-g--7 { left: 35vmin; bottom: 20vmin; z-index: -1; filter: blur(0.3vmin); transform: scale(0.6) rotate(2deg); opacity: 0.7; }
+
+.long-g .leaf {
+  --w: 15vmin; --h: 40vmin; --c: #1aaa15;
+  position: absolute; bottom: 0;
+  width: var(--w); height: var(--h);
+  border-top-left-radius: 100%;
+  border-left: 2vmin solid var(--c);
+  -webkit-mask-image: linear-gradient(to top, transparent 20%, var(--dark-color));
+  transform-origin: bottom center;
+}
+.long-g .leaf--0 { left: 2vmin; animation: leaf-ans-1 4s linear infinite; }
+.long-g .leaf--1 { --w: 5vmin; --h: 60vmin; animation: leaf-ans-1 4s linear infinite; }
+.long-g .leaf--2 { --w: 10vmin; --h: 40vmin; left: -0.5vmin; bottom: 5vmin; transform-origin: bottom left; transform: rotateY(-180deg); animation: leaf-ans-2 3s linear infinite; }
+.long-g .leaf--3 { --w: 5vmin; --h: 30vmin; left: -1vmin; bottom: 3.2vmin; transform-origin: bottom left; transform: rotate(-10deg) rotateY(-180deg); animation: leaf-ans-3 3s linear infinite; }
+
+@keyframes leaf-ans-1 { 0%,100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.1); } }
+@keyframes leaf-ans-2 { 0%,100% { transform: rotateY(-180deg) rotate(5deg); } 50% { transform: rotateY(-180deg) rotate(0deg) scale(1.1); } }
+@keyframes leaf-ans-3 { 0%,100% { transform: rotate(-10deg) rotateY(-180deg); } 50% { transform: rotate(-20deg) rotateY(-180deg); } }
+
+.grow-ans { animation: grow-ans 2s var(--d) backwards; }
+@keyframes grow-ans { 0% { transform: scale(0); opacity: 0; } }
+
+@keyframes light-ans {
+  0% { opacity: 0; transform: translateY(0vmin); }
+  25% { opacity: 1; transform: translateY(-5vmin) translateX(-2vmin); }
+  50% { opacity: 1; transform: translateY(-15vmin) translateX(2vmin); filter: blur(0.2vmin); }
+  75% { transform: translateY(-20vmin) translateX(-2vmin); filter: blur(0.2vmin); }
+  100% { transform: translateY(-30vmin); opacity: 0; filter: blur(1vmin); }
+}
+
+@keyframes moving-flower-1 { 0%,100% { transform: rotate(2deg); } 50% { transform: rotate(-2deg); } }
+@keyframes moving-flower-2 { 0%,100% { transform: rotate(18deg); } 50% { transform: rotate(14deg); } }
+@keyframes moving-flower-3 { 0%,100% { transform: rotate(-18deg); } 50% { transform: rotate(-20deg) rotateY(-10deg); } }
+@keyframes blooming-leaf-right { 0% { transform-origin: left; transform: rotate(70deg) rotateY(30deg) scale(0); } }
+@keyframes blooming-leaf-left { 0% { transform-origin: right; transform: rotate(-70deg) rotateY(30deg) scale(0); } }
+@keyframes grow-flower-tree { 0% { height: 0; border-radius: 1vmin; } }
+@keyframes blooming-flower { 0% { transform: scale(0); } }
+@keyframes moving-grass { 0%,100% { transform: rotate(-48deg) rotateY(40deg); } 50% { transform: rotate(-50deg) rotateY(40deg); } }
+@keyframes moving-grass--2 { 0%,100% { transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg); } 50% { transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg); } }
+.growing-grass { animation: growing-grass-ans 1s 2s backwards; }
+@keyframes growing-grass-ans { 0% { transform: scale(0); } }
+
+/* ============================================================
+   PAUSE ANIMASI HANYA UNTUK BUNGA — INTRO TETAP JALAN
+   ============================================================ */
+.not-loaded .flowers,
+.not-loaded .flower,
+.not-loaded .flower *,
+.not-loaded .growing-grass,
+.not-loaded .growing-grass *,
+.not-loaded .grow-ans {
+  animation-play-state: paused !important;
+}
+
+/* ============================================================
+   HALAMAN — FLEX COLUMN
+   ============================================================ */
+.page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  padding: 20px;
+  gap: 24px;
+}
+.page.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95);
+}
+
+/* ============================================================
+   AMPLOP — PINK LEMBUT
+   ============================================================ */
+.envelope-wrap {
+  position: relative;
+  width: min(86vw, 340px);
+  height: 240px;
+  margin: 0 auto;
+  perspective: 1000px;
+  animation: envFloat 4s ease-in-out infinite;
+}
+@keyframes envFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+.envelope-wrap:hover .envelope:not(.open) {
+  animation: envShake 0.5s ease-in-out;
+}
+@keyframes envShake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-2deg); }
+  40% { transform: rotate(2deg); }
+  60% { transform: rotate(-1.5deg); }
+  80% { transform: rotate(1.5deg); }
+}
+
+.env-body {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  background: linear-gradient(160deg, #fff5f8 0%, #ffe4ec 55%, #ffc8d8 100%);
+  border-radius: 12px;
+  box-shadow:
+    0 20px 50px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(255,255,255,0.4) inset;
+  overflow: hidden;
+}
+.env-body::before {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 140px;
+  background:
+    linear-gradient(135deg, transparent 50%, rgba(255, 160, 190, 0.45) 50%) left / 50% 100% no-repeat,
+    linear-gradient(-135deg, transparent 50%, rgba(255, 160, 190, 0.45) 50%) right / 50% 100% no-repeat;
+  border-radius: 0 0 12px 12px;
+}
+
+.env-flap {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 140px;
+  background: linear-gradient(160deg, #ffd0e0 0%, #ff9ec4 80%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 4;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+.envelope.open .env-flap {
+  transform: rotateX(-180deg);
+  z-index: 1;
+}
+
+.env-seal {
+  position: absolute;
+  top: 110px; left: 50%;
+  transform: translate(-50%, 0) scale(0);
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff9ec4, #d94c7e 80%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 0 20px rgba(255, 150, 190, 0.65);
+  z-index: 5;
+  animation: sealPop 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.3s;
+}
+@keyframes sealPop {
+  0%   { transform: translate(-50%, 0) scale(0) rotate(-90deg); }
+  70%  { transform: translate(-50%, 0) scale(1.15) rotate(10deg); }
+  100% { transform: translate(-50%, 0) scale(1) rotate(0deg); }
+}
+.envelope.open .env-seal {
+  animation: sealBreak 0.6s ease-out forwards;
+}
+@keyframes sealBreak {
+  0%   { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -30px) scale(0.2) rotate(180deg); opacity: 0; }
+}
+
+/* ============================================================
+   SURAT
+   ============================================================ */
+.letter {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: min(86vw, 340px);
+  transform: translate(-50%, -50%) scale(0);
+  background: #fffafc;
+  border-radius: 4px 4px 20px 20px;
+  opacity: 0;
+  z-index: 500;
+  pointer-events: none;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.7),
+    0 0 0 1px rgba(255,255,255,0.5) inset;
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 50% 100%, 0 96%);
+}
+.letter.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.letter::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, #ff9ec4, #ffd0e0, #ff9ec4);
+  border-radius: 4px 4px 0 0;
+}
+.letter::after {
+  content: "";
+  position: absolute;
+  top: 24px; bottom: 24px; left: 14px;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #ffc8d8 0,
+    #ffc8d8 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  opacity: 0.6;
+}
+
+.letter-inner {
+  padding: 28px 24px 32px 34px;
+  text-align: left;
+  color: #5a2a3a;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.letter-inner .to {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #c94a7a;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.letter-inner h1 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #c94a7a;
+  letter-spacing: 0.3px;
+  margin-bottom: 2px;
+}
+.letter-inner .name {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ff6b9d;
+  margin-bottom: 10px;
+}
+.letter-inner .msg {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #6a3a4a;
+  min-height: 90px;
+}
+.letter-inner .from {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #c94a7a;
+  text-align: right;
+  margin-top: 8px;
+  opacity: 0.85;
+}
+
+.letter-hint {
+  position: absolute;
+  left: 50%; bottom: 10px;
+  transform: translateX(-50%);
+  font-size: 0.62rem;
+  letter-spacing: 1.5px;
+  color: #c94a7a;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  animation: hintPulse 2.2s ease-in-out infinite;
+}
+.letter-hint.show { opacity: 0.7; }
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.9; }
+}
+
+.env-hint {
+  position: absolute;
+  left: 50%; bottom: -34px;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: rgba(255,220,230,0.78);
+  white-space: nowrap;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  animation: hintPulse 2.2s ease-in-out infinite;
+  text-shadow: 0 0 10px rgba(255, 150, 190, 0.5);
+}
+.env-hint.show { opacity: 1; }
+.env-hint.hide { opacity: 0; }
+
+.env-deco {
+  position: absolute;
+  font-size: 18px;
+  z-index: 6;
+  pointer-events: none;
+  animation: decoFloat 3s ease-in-out infinite;
+}
+.env-deco.d1 { top: -14px; left: 10%; animation-delay: 0s; }
+.env-deco.d2 { top: -14px; right: 10%; animation-delay: 0.5s; }
+.env-deco.d3 { bottom: -10px; left: -6px; animation-delay: 1s; }
+.env-deco.d4 { bottom: -10px; right: -6px; animation-delay: 1.5s; }
+@keyframes decoFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50%      { transform: translateY(-6px) rotate(5deg); }
+}
+
+/* ============================================================
+   HALAMAN 3: VIDEO RECAP — FULLSCREEN
+   ============================================================ */
+#page3 {
+  padding: 0;
+  gap: 0;
+  background: #000;
+}
+#page3 .video-frame {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  aspect-ratio: auto;
+  background: #000;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  overflow: hidden;
+  margin: 0;
+}
+#page3 .video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+}
+.video-caption { display: none; }
+
+/* ============================================================
+   RESPONSIF HP PORTRAIT
+   ============================================================ */
+@media (max-width: 600px) and (orientation: portrait) {
+  .flowers {
+    transform: scale(1.28) translateY(-6vh);
+    bottom: 2vmin;
+  }
+  .flower { bottom: 4vmin; }
+  .flower--1 .flower__line { height: 70vmin; }
+  .flower--2 .flower__line { height: 60vmin; }
+  .flower--3 .flower__line { height: 60vmin; }
+
+  .moon {
+    top: 8vh;
+    right: 12vw;
+    width: 76px;
+    height: 76px;
+  }
+
+  .click-hint {
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    bottom: 10vh;
+  }
+
+  .big-flower { width: 52vmin; height: 52vmin; }
+
+  .page {
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .envelope-wrap {
+    width: 84vw;
+    max-width: 340px;
+    height: 230px;
+  }
+  .env-flap { height: 130px; }
+  .env-seal { top: 108px; width: 42px; height: 42px; font-size: 20px; }
+
+  .letter {
+    width: 88vw;
+  }
+  .letter-inner {
+    padding: 24px 20px 28px 30px;
+  }
+  .letter-inner h1 { font-size: 1.05rem; }
+  .letter-inner .name { font-size: 0.9rem; }
+  .letter-inner .msg { font-size: 0.78rem; }
+
+  #page3 .video-frame {
+    width: 100vw;
+    height: 100vh;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+}
+</style>
+</head>
+
+<body class="not-loaded garden">
+
+<!-- ============ HALAMAN 0: INTRO ============ -->
+<div id="intro">
+  <div class="intro-title">
+    <h2>Haii Yaa...</h2>
+    <br>
+    <h3>Ada Sesuatu Nihh Untukmuu🤗</h3>
+  </div>
+  <div class="intro-gift" id="introGift">🎁</div>
+  <div class="intro-tap">Klik Kadonya</div>
+</div>
+
+<!-- ============ DEKORASI LANGIT ============ -->
+<div class="sky-decor" id="skyDecor">
+  <div class="moon"></div>
+</div>
+
+<!-- ============ TULISAN KLIK ============ -->
+<div class="click-hint" id="clickHint">klik di mana saja</div>
+
+<!-- ============ LEDAKAN BUNGA RAKSASA ============ -->
+<div id="bloomBurst">
+  <div class="bloom-flash"></div>
+  <div class="bloom-ring"></div>
+  <div class="bloom-ring"></div>
+  <div class="bloom-ring"></div>
+  <div class="big-flower" id="bigFlower"></div>
+</div>
+
+<!-- ============ BUNGA ============ -->
+<div class="flowers">
+  <div class="flower flower--1">
+    <div class="flower__leafs flower__leafs--1">
+      <div class="flower__leaf flower__leaf--1"></div>
+      <div class="flower__leaf flower__leaf--2"></div>
+      <div class="flower__leaf flower__leaf--3"></div>
+      <div class="flower__leaf flower__leaf--4"></div>
+      <div class="flower__white-circle"></div>
+      <div class="flower__light flower__light--1"></div>
+      <div class="flower__light flower__light--2"></div>
+      <div class="flower__light flower__light--3"></div>
+      <div class="flower__light flower__light--4"></div>
+      <div class="flower__light flower__light--5"></div>
+      <div class="flower__light flower__light--6"></div>
+      <div class="flower__light flower__light--7"></div>
+      <div class="flower__light flower__light--8"></div>
+    </div>
+    <div class="flower__line">
+      <div class="flower__line__leaf flower__line__leaf--1"></div>
+      <div class="flower__line__leaf flower__line__leaf--2"></div>
+      <div class="flower__line__leaf flower__line__leaf--3"></div>
+      <div class="flower__line__leaf flower__line__leaf--4"></div>
+      <div class="flower__line__leaf flower__line__leaf--5"></div>
+      <div class="flower__line__leaf flower__line__leaf--6"></div>
+    </div>
+  </div>
+
+  <div class="flower flower--2">
+    <div class="flower__leafs flower__leafs--2">
+      <div class="flower__leaf flower__leaf--1"></div>
+      <div class="flower__leaf flower__leaf--2"></div>
+      <div class="flower__leaf flower__leaf--3"></div>
+      <div class="flower__leaf flower__leaf--4"></div>
+      <div class="flower__white-circle"></div>
+      <div class="flower__light flower__light--1"></div>
+      <div class="flower__light flower__light--2"></div>
+      <div class="flower__light flower__light--3"></div>
+      <div class="flower__light flower__light--4"></div>
+      <div class="flower__light flower__light--5"></div>
+      <div class="flower__light flower__light--6"></div>
+      <div class="flower__light flower__light--7"></div>
+      <div class="flower__light flower__light--8"></div>
+    </div>
+    <div class="flower__line">
+      <div class="flower__line__leaf flower__line__leaf--1"></div>
+      <div class="flower__line__leaf flower__line__leaf--2"></div>
+      <div class="flower__line__leaf flower__line__leaf--3"></div>
+      <div class="flower__line__leaf flower__line__leaf--4"></div>
+    </div>
+  </div>
+
+  <div class="flower flower--3">
+    <div class="flower__leafs flower__leafs--3">
+      <div class="flower__leaf flower__leaf--1"></div>
+      <div class="flower__leaf flower__leaf--2"></div>
+      <div class="flower__leaf flower__leaf--3"></div>
+      <div class="flower__leaf flower__leaf--4"></div>
+      <div class="flower__white-circle"></div>
+      <div class="flower__light flower__light--1"></div>
+      <div class="flower__light flower__light--2"></div>
+      <div class="flower__light flower__light--3"></div>
+      <div class="flower__light flower__light--4"></div>
+      <div class="flower__light flower__light--5"></div>
+      <div class="flower__light flower__light--6"></div>
+      <div class="flower__light flower__light--7"></div>
+      <div class="flower__light flower__light--8"></div>
+    </div>
+    <div class="flower__line">
+      <div class="flower__line__leaf flower__line__leaf--1"></div>
+      <div class="flower__line__leaf flower__line__leaf--2"></div>
+      <div class="flower__line__leaf flower__line__leaf--3"></div>
+      <div class="flower__line__leaf flower__line__leaf--4"></div>
+    </div>
+  </div>
+
+  <div class="grow-ans" style="--d:1.2s">
+    <div class="flower__g-long">
+      <div class="flower__g-long__top"></div>
+      <div class="flower__g-long__bottom"></div>
+    </div>
+  </div>
+
+  <div class="growing-grass">
+    <div class="flower__grass flower__grass--1">
+      <div class="flower__grass--top"></div>
+      <div class="flower__grass--bottom"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+      <div class="flower__grass__overlay"></div>
+    </div>
+  </div>
+
+  <div class="growing-grass">
+    <div class="flower__grass flower__grass--2">
+      <div class="flower__grass--top"></div>
+      <div class="flower__grass--bottom"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+      <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+      <div class="flower__grass__overlay"></div>
+    </div>
+  </div>
+
+  <div class="grow-ans" style="--d:2.4s">
+    <div class="flower__g-right flower__g-right--1"><div class="leaf"></div></div>
+  </div>
+  <div class="grow-ans" style="--d:2.8s">
+    <div class="flower__g-right flower__g-right--2"><div class="leaf"></div></div>
+  </div>
+
+  <div class="grow-ans" style="--d:2.8s">
+    <div class="flower__g-front">
+      <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1"><div class="flower__g-front__leaf"></div></div>
+      <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2"><div class="flower__g-front__leaf"></div></div>
+      <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3"><div class="flower__g-front__leaf"></div></div>
+      <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4"><div class="flower__g-front__leaf"></div></div>
+      <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5"><div class="flower__g-front__leaf"></div></div>
+      <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6"><div class="flower__g-front__leaf"></div></div>
+      <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7"><div class="flower__g-front__leaf"></div></div>
+      <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8"><div class="flower__g-front__leaf"></div></div>
+      <div class="flower__g-front__line"></div>
+    </div>
+  </div>
+
+  <div class="grow-ans" style="--d:3.2s">
+    <div class="flower__g-fr">
+      <div class="leaf"></div>
+      <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
+      <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
+      <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
+      <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
+      <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
+      <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
+      <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
+      <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
+    </div>
+  </div>
+
+  <div class="long-g long-g--0">
+    <div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div>
+    <div class="grow-ans" style="--d:2.2s"><div class="leaf leaf--1"></div></div>
+    <div class="grow-ans" style="--d:3.4s"><div class="leaf leaf--2"></div></div>
+    <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+  </div>
+  <div class="long-g long-g--1">
+    <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--0"></div></div>
+    <div class="grow-ans" style="--d:3.8s"><div class="leaf leaf--1"></div></div>
+    <div class="grow-ans" style="--d:4s"><div class="leaf leaf--2"></div></div>
+    <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--3"></div></div>
+  </div>
+  <div class="long-g long-g--2">
+    <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+    <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+    <div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--2"></div></div>
+    <div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--3"></div></div>
+  </div>
+  <div class="long-g long-g--3">
+    <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+    <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+    <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+    <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+  </div>
+  <div class="long-g long-g--4">
+    <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+    <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+    <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+    <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+  </div>
+  <div class="long-g long-g--5">
+    <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+    <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+    <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+    <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+  </div>
+  <div class="long-g long-g--6">
+    <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--0"></div></div>
+    <div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--1"></div></div>
+    <div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--2"></div></div>
+    <div class="grow-ans" style="--d:4.8s"><div class="leaf leaf--3"></div></div>
+  </div>
+  <div class="long-g long-g--7">
+    <div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div>
+    <div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div>
+    <div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div>
+    <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+  </div>
+</div>
+
+<!-- ============ HALAMAN 2: AMPLOP ============ -->
+<div class="page hidden" id="page2">
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope">
+      <div class="env-body"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">💌</div>
+    </div>
+
+    <div class="env-deco d1">🌸</div>
+    <div class="env-deco d2">🌷</div>
+    <div class="env-deco d3">✨</div>
+    <div class="env-deco d4">💫</div>
+
+    <div class="env-hint" id="envHint">✦ tap untuk buka ✦</div>
+  </div>
+</div>
+
+<!-- ============ SURAT ============ -->
+<div class="letter" id="letter">
+  <div class="letter-inner">
+    <div class="to">Haiii...</div>
+    <h1>Happy Birthday🥳</h1>
+    <div class="name" id="name">— Nama —</div>
+    <p class="msg" id="message"></p>
+    <div class="from">— Fahmi Amrillah</div>
+  </div>
+  <div class="letter-hint" id="letterHint">✦ tap untuk lanjut ✦</div>
+</div>
+
+<!-- ============ HALAMAN 3: VIDEO RECAP FULLSCREEN ============ -->
+<div class="page hidden" id="page3">
+  <div class="video-frame">
+    <video id="recapVideo" controls playsinline preload="metadata">
+      <source src="recap.mp4" type="video/mp4">
+      Browser kamu tidak mendukung video.
+    </video>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ====== EDIT DI SINI ======
+   ============================================================ */
+const namaMantan = "Nurul Zakia";
+const pesan = [
+  "Semoga di umur yang baru ini kamu selalu sehat, bahagia, dan dipermudah segala urusannya. Semoga apa yang sedang kamu usahakan bisa tercapai, termasuk hafalannya. Tetap semangat murojaah dan nambah hafalan yaaa",
+  "Jangan lupa juga buat lebih menghargai diri sendiri. Nggaa perlu terus-terusan mencari tempat di hati seseorang sampai lupa kalau dirimu sendiri juga berharga wkwkwk.",
+  "Semoga ke depannya lebih banyak bahagia daripada sedihnya, lebih banyak hal baik yang datang, dan semoga Allah selalu menjaga kamu dalam setiap langkah. Aamiin. 🤍"
+];
+/* ============================================================ */
+
+const page2 = document.getElementById('page2');
+const page3 = document.getElementById('page3');
+const nameEl = document.getElementById('name');
+const msgEl = document.getElementById('message');
+const recapVideo = document.getElementById('recapVideo');
+const skyDecor = document.getElementById('skyDecor');
+const clickHint = document.getElementById('clickHint');
+const bloomBurst = document.getElementById('bloomBurst');
+const bigFlower = document.getElementById('bigFlower');
+const envelope = document.getElementById('envelope');
+const envHint = document.getElementById('envHint');
+const letter = document.getElementById('letter');
+const letterHint = document.getElementById('letterHint');
+const flowersEl = document.querySelector('.flowers');
+const introEl = document.getElementById('intro');
+const introGift = document.getElementById('introGift');
+
+nameEl.textContent = namaMantan;
+
+/* ============================================================
+   BUNGA SVG RAKSASA
+   ============================================================ */
+function createBigFlower() {
+  const petals = [];
+  const count = 8;
+  for (let i = 0; i < count; i++) {
+    petals.push(`
+      <path class="bf-petal" d="M100 100 C 85 55, 85 25, 100 15 C 115 25, 115 55, 100 100 Z"
+            fill="url(#bfGrad)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+    `);
+  }
+  bigFlower.innerHTML = `
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="bfGrad" cx="50%" cy="80%">
+          <stop offset="0%" stop-color="#ffe066"/>
+          <stop offset="55%" stop-color="#ff6b9d"/>
+          <stop offset="100%" stop-color="#ffd0e0" stop-opacity="0.6"/>
+        </radialGradient>
+      </defs>
+      ${petals.join('')}
+      <circle cx="100" cy="100" r="16" fill="#ffe066" stroke="#ffd89b" stroke-width="2"/>
+      <circle cx="100" cy="100" r="10" fill="#fff5d6"/>
+    </svg>
+  `;
+}
+createBigFlower();
+
+/* ====== BINTANG & KUNANG-KUNANG ====== */
+(function createSkyDecor() {
+  for (let i = 0; i < 42; i++) {
+    const s = document.createElement('div');
+    s.className = 'twinkle';
+    const size = Math.random() * 2.4 + 1;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 48 + 'vh';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    s.style.animationDuration = (2 + Math.random() * 2.5) + 's';
+    skyDecor.appendChild(s);
+  }
+  for (let i = 0; i < 14; i++) {
+    const f = document.createElement('div');
+    f.className = 'firefly';
+    f.style.left = (8 + Math.random() * 84) + 'vw';
+    f.style.top = (18 + Math.random() * 42) + 'vh';
+    f.style.animationDelay = Math.random() * 5 + 's';
+    f.style.animationDuration = (5 + Math.random() * 4) + 's';
+    skyDecor.appendChild(f);
+  }
+})();
+
+/* ============================================================
+   INTRO: TAP KADO → BUNGA MULAI
+   ============================================================ */
+let introStarted = false;
+
+function startFlower(e) {
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  if (introStarted) return;
+  introStarted = true;
+
+  introEl.classList.add('hide');
+
+  setTimeout(() => {
+    introEl.style.display = 'none';
+  }, 1200);
+
+  document.body.classList.remove("not-loaded");
+
+  setTimeout(() => {
+    clickHint.classList.add('show');
+  }, 6300);
+}
+
+introGift.addEventListener('click', startFlower);
+introGift.addEventListener('touchend', startFlower, { passive: false });
+introEl.addEventListener('click', startFlower);
+
+/* ====== EFEK KETIK PESAN ====== */
+function typeMessage() {
+  msgEl.textContent = "";
+  const full = pesan.join(" ");
+  let i = 0;
+  const timer = setInterval(() => {
+    msgEl.textContent += full[i];
+    i++;
+    if (i >= full.length) {
+      clearInterval(timer);
+      setTimeout(() => letterHint.classList.add('show'), 500);
+    }
+  }, 32);
+}
+
+/* ============================================================
+   LEDAKAN BUNGA RAKSASA
+   ============================================================ */
+function launchBloomBurst() {
+  bloomBurst.classList.add('active');
+
+  for (let i = 0; i < 35; i++) {
+    const p = document.createElement('div');
+    p.className = 'spark-petal';
+    p.style.left = '50%';
+    p.style.top = '50%';
+    bloomBurst.appendChild(p);
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 140 + Math.random() * Math.min(window.innerWidth, window.innerHeight) * 0.55;
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance;
+    const rot = (Math.random() - 0.5) * 720;
+    const scale = 0.6 + Math.random() * 0.8;
+    const duration = 1500 + Math.random() * 800;
+
+    p.animate([
+      { transform: 'translate(-50%, -50%) translate(0, 0) scale(0.3) rotate(0deg)', opacity: 0 },
+      { transform: `translate(-50%, -50%) translate(${dx * 0.45}px, ${dy * 0.45}px) scale(${scale * 1.15}) rotate(${rot * 0.4}deg)`, opacity: 1, offset: 0.35 },
+      { transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(${scale * 0.5}) rotate(${rot}deg)`, opacity: 0 }
+    ], { duration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
+
+    setTimeout(() => p.remove(), duration + 100);
+  }
+
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement('div');
+    d.className = 'spark-dot';
+    d.style.left = '50%';
+    d.style.top = '50%';
+    bloomBurst.appendChild(d);
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 120 + Math.random() * Math.min(window.innerWidth, window.innerHeight) * 0.6;
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance;
+    const duration = 1100 + Math.random() * 900;
+
+    d.animate([
+      { transform: 'translate(-50%, -50%) translate(0, 0) scale(1)', opacity: 1 },
+      { transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(0.3)`, opacity: 0 }
+    ], { duration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
+
+    setTimeout(() => d.remove(), duration + 100);
+  }
+
+  setTimeout(() => {
+    bloomBurst.classList.remove('active');
+    bloomBurst.innerHTML = `
+      <div class="bloom-flash"></div>
+      <div class="bloom-ring"></div>
+      <div class="bloom-ring"></div>
+      <div class="bloom-ring"></div>
+      <div class="big-flower" id="bigFlower"></div>
+    `;
+    createBigFlower();
+  }, 2800);
+}
+
+/* ============================================================
+   KLIK DI MANA SAJA → BUNGA RAKSASA → AMPLOP
+   ============================================================ */
+let triggered = false;
+
+document.body.addEventListener('click', () => {
+  if (triggered) return;
+  if (!clickHint.classList.contains('show')) return;
+  triggered = true;
+
+  clickHint.classList.remove('show');
+  clickHint.classList.add('hide');
+
+  launchBloomBurst();
+
+  setTimeout(() => {
+    flowersEl.style.opacity = '0.35';
+    skyDecor.style.opacity = '0.5';
+    document.body.classList.add('ucapan');
+  }, 700);
+
+  setTimeout(() => {
+    page2.classList.remove('hidden');
+    envHint.classList.add('show');
+  }, 1600);
+});
+
+/* ============================================================
+   AMPLOP: TAP UNTUK BUKA → SURAT KELUAR
+   ============================================================ */
+let envOpened = false;
+
+envelope.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (envOpened) return;
+  envOpened = true;
+
+  envelope.classList.add('open');
+  envHint.classList.remove('show');
+  envHint.classList.add('hide');
+
+  setTimeout(() => {
+    letter.classList.add('show');
+    document.querySelector('.envelope-wrap').style.opacity = '0.2';
+    document.querySelector('.envelope-wrap').style.transition = 'opacity 0.8s ease';
+  }, 500);
+
+  setTimeout(() => {
+    typeMessage();
+  }, 1200);
+});
+
+/* ============================================================
+   TAP SURAT → LANJUT KE VIDEO
+   ============================================================ */
+letter.addEventListener('click', (e) => {
+  e.stopPropagation();
+  letter.classList.remove('show');
+  setTimeout(goToVideo, 500);
+});
+
+/* ============================================================
+   TRANSISI KE VIDEO
+   ============================================================ */
+function goToVideo() {
+  page2.classList.add('hidden');
+  document.body.classList.add('video');
+  setTimeout(() => {
+    page3.classList.remove('hidden');
+    recapVideo.play().catch(() => {});
+  }, 400);
+}
+</script>
+</body>
+</html>
